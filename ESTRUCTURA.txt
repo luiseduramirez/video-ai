@@ -1,0 +1,232 @@
+🎬 VIDEO AI - ESTRUCTURA DEL PROYECTO
+═══════════════════════════════════════════════════════════════
+
+📦 video-ai/ (Tu aplicación completa)
+│
+├─ 🟦 packages/
+│  │
+│  ├─ 🟩 backend/ (Node.js Express API)
+│  │  ├─ src/
+│  │  │  ├─ index.ts                    [ENTRADA PRINCIPAL]
+│  │  │  ├─ config/
+│  │  │  │  ├─ database.ts              [PostgreSQL setup]
+│  │  │  │  └─ redis.ts                 [Redis client]
+│  │  │  ├─ services/                   [LÓGICA IA]
+│  │  │  │  ├─ script-service.ts        [Claude API → Guiones]
+│  │  │  │  ├─ voice-service.ts         [Piper TTS → Voz]
+│  │  │  │  ├─ clips-service.ts         [Unsplash → Videos]
+│  │  │  │  └─ composition-service.ts   [FFmpeg → Edición]
+│  │  │  ├─ workers/
+│  │  │  │  └─ video-queue.ts           [Bull Queue → Procesamiento]
+│  │  │  └─ api/routes/
+│  │  │     └─ videos.ts                [REST Endpoints]
+│  │  ├─ package.json                   [Dependencias]
+│  │  └─ tsconfig.json
+│  │
+│  ├─ 🟦 frontend/ (Next.js React Web)
+│  │  ├─ src/
+│  │  │  ├─ app/
+│  │  │  │  ├─ layout.tsx               [ROOT LAYOUT]
+│  │  │  │  ├─ page.tsx                 [HOME PAGE]
+│  │  │  │  └─ globals.css              [ESTILOS]
+│  │  │  ├─ components/
+│  │  │  │  ├─ VideoGenerator.tsx       [COMPONENTE PRINCIPAL]
+│  │  │  │  ├─ VideoGenerator/
+│  │  │  │  │  ├─ PromptInput.tsx
+│  │  │  │  │  ├─ TemplateSelector.tsx
+│  │  │  │  │  └─ VideoResult.tsx
+│  │  │  │  ├─ ProgressTracker/
+│  │  │  │  │  └─ ProgressTracker.tsx
+│  │  │  │  └─ VideoLibrary.tsx
+│  │  │  └─ hooks/
+│  │  │     ├─ useVideoGeneration.ts
+│  │  │     ├─ useSocket.ts
+│  │  │     └─ useVideoLibrary.ts
+│  │  ├─ package.json
+│  │  ├─ tsconfig.json
+│  │  └─ next.config.js
+│  │
+│  ├─ 📦 shared/ (PARA FUTURO)
+│  └─ 🔧 workers/ (PARA FUTURO)
+│
+├─ 🔧 CONFIGURACIÓN
+│  ├─ package.json                      [MONOREPO]
+│  ├─ .env.example                      [VARIABLES NECESARIAS]
+│  ├─ docker-compose.yml                [SERVICIOS LOCALES]
+│  ├─ vercel.json                       [DEPLOY VERCEL]
+│  ├─ railway.json                      [DEPLOY RAILWAY]
+│  └─ start.sh                          [SCRIPT AUTOMÁTICO]
+│
+├─ 📖 DOCUMENTACIÓN
+│  ├─ LEE_PRIMERO.md                    [⭐ EMPIEZA AQUÍ]
+│  ├─ QUICK_START.txt                   [GUÍA RÁPIDA]
+│  ├─ CHECKLIST.md                      [PASO A PASO]
+│  ├─ DEPLOY_NOW.md                     [PARA INTERNET]
+│  ├─ ENTREGA_FINAL.md                  [RESUMEN]
+│  ├─ README.md                         [DOCUMENTACIÓN]
+│  ├─ DEVELOPMENT.md                    [PARA DEVS]
+│  ├─ MVP_SUMMARY.md                    [ARQUITECTURA]
+│  ├─ ESTRUCTURA.txt                    [ESTE ARCHIVO]
+│  └─ .gitignore
+│
+└─ 📊 FLUJO DE DATOS
+
+   Usuario escribe prompt
+        ↓
+   Frontend (React)
+        ↓
+   API REST (/api/videos/generate)
+        ↓
+   Bull Job Queue
+        ↓
+   ┌────────────────────────────────────┐
+   │ ScriptService (Claude API)         │
+   │ → Genera guión JSON estructurado   │
+   │                                    │
+   │ VoiceService (Piper TTS)          │
+   │ → Genera audio MP3                 │
+   │                                    │
+   │ ClipsService (Unsplash/Pexels)    │
+   │ → Busca videos relacionados        │
+   │                                    │
+   │ CompositionService (FFmpeg)       │
+   │ → Edita video final MP4            │
+   └────────────────────────────────────┘
+        ↓
+   AWS S3 Storage
+        ↓
+   Socket.io (Notificación)
+        ↓
+   Frontend (Muestra video)
+        ↓
+   Usuario descarga video ✅
+
+
+═══════════════════════════════════════════════════════════════
+
+ARCHIVOS MÁS IMPORTANTES:
+
+🔴 LEE PRIMERO:
+   └─ LEE_PRIMERO.md (¡Empieza aquí!)
+
+🟡 GUÍAS:
+   ├─ QUICK_START.txt (Si prefieres texto)
+   ├─ CHECKLIST.md (Si quieres checklist)
+   └─ DEPLOY_NOW.md (Para internet)
+
+🟢 CÓDIGO BACKEND:
+   ├─ packages/backend/src/index.ts
+   ├─ packages/backend/src/services/*
+   └─ packages/backend/src/workers/video-queue.ts
+
+🔵 CÓDIGO FRONTEND:
+   ├─ packages/frontend/src/app/page.tsx
+   ├─ packages/frontend/src/components/*
+   └─ packages/frontend/src/hooks/*
+
+⚙️  CONFIGURACIÓN:
+   ├─ .env.example (Edita esto con tus keys)
+   ├─ docker-compose.yml (PostgreSQL + Redis)
+   └─ start.sh (Script automático)
+
+
+═══════════════════════════════════════════════════════════════
+
+SERVICIOS QUE USA:
+
+📝 Claude API (Anthropic)
+   → Genera guiones inteligentes
+   → $2-3/mes (tienes $5 gratis)
+
+🎤 Piper TTS (Rhasspy)
+   → Síntesis de voz natural
+   → $0 (gratuito, open-source)
+
+📹 Unsplash API
+   → Stock videos gratis
+   → $0 (ilimitado)
+
+🎬 Pexels API
+   → Más stock videos
+   → $0 (ilimitado)
+
+🎞️ FFmpeg (Local)
+   → Edición de video
+   → $0 (gratis, open-source)
+
+🗄️ PostgreSQL (Local)
+   → Base de datos
+   → $0 (gratis, open-source)
+
+⚡ Redis (Local)
+   → Cola de trabajos
+   → $0 (gratis, open-source)
+
+
+═══════════════════════════════════════════════════════════════
+
+STACK TECNOLÓGICO COMPLETO:
+
+FRONTEND:
+  ├─ Next.js 14
+  ├─ React 18
+  ├─ TypeScript 5.3
+  ├─ Tailwind CSS
+  ├─ Socket.io client
+  └─ Zustand (estado)
+
+BACKEND:
+  ├─ Node.js 20+
+  ├─ Express.js
+  ├─ TypeScript 5.3
+  ├─ Bull (queue)
+  ├─ Redis client
+  ├─ PostgreSQL
+  └─ Socket.io server
+
+INFRAESTRUCTURA:
+  ├─ Docker
+  ├─ Docker Compose
+  ├─ Vercel (frontend)
+  ├─ Railway (backend)
+  └─ AWS S3 (videos)
+
+
+═══════════════════════════════════════════════════════════════
+
+TIEMPO DE EJECUCIÓN:
+
+⏱️  Lectura: 2 minutos
+⏱️  Setup: 2 minutos
+⏱️  Configuración: 1 minuto
+⏱️  Instalación: 1 minuto
+⏱️  Primer video: 3 minutos
+────────────────────
+⏱️  TOTAL: 9 MINUTOS
+
+
+═══════════════════════════════════════════════════════════════
+
+COSTO MENSUAL:
+
+$ Claude API: $2-3
+$ Unsplash: $0
+$ Pexels: $0
+$ Backend (Railway): $5
+$ Frontend (Vercel): $0
+────────────────────
+$ TOTAL: ~$7/mes
+
+
+═══════════════════════════════════════════════════════════════
+
+¿EMPEZAMOS?
+
+1. Lee: LEE_PRIMERO.md
+2. Obtén: 3 API keys gratuitas
+3. Edita: .env.local
+4. Ejecuta: ./start.sh
+5. Abre: http://localhost:3000
+6. Genera: ¡Tu primer video!
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,153 @@
+🎬 VIDEO AI - INICIO EN 10 MINUTOS
+══════════════════════════════════════════════════════════════
+
+OPCIÓN 1: LOCAL (RECOMENDADO PARA EMPEZAR)
+──────────────────────────────────────────
+
+PASO 1: OBTENER KEYS (2 min)
+────────────────────────────
+Necesitas 3 API keys GRATUITAS:
+
+A) Claude API Key
+   1. Ve a: https://console.anthropic.com
+   2. Crea una cuenta
+   3. "API Keys" → "Create Key"
+   4. Copia el key (empieza con sk-ant-)
+
+B) Unsplash API Key
+   1. Ve a: https://unsplash.com/developers
+   2. "Register as Developer"
+   3. Crea una app
+   4. Copia "Access Key"
+
+C) Pexels API Key
+   1. Ve a: https://www.pexels.com/api
+   2. "Get API Key"
+   3. Copia tu key
+
+PASO 2: SETUP (3 min)
+─────────────────────
+En tu terminal:
+
+  cd video-ai
+  cp .env.example .env.local
+
+Abre .env.local y pega tus 3 keys aquí:
+  CLAUDE_API_KEY=sk-ant-...
+  UNSPLASH_API_KEY=...
+  PEXELS_API_KEY=...
+
+PASO 3: INICIAR (2 min)
+──────────────────────
+  chmod +x start.sh
+  ./start.sh
+
+Espera a que veas:
+  ✅ VIDEO AI está listo!
+  Frontend: http://localhost:3000
+  Backend: http://localhost:3001
+
+Abre http://localhost:3000 en tu navegador ✨
+
+
+OPCIÓN 2: DESPLEGAR EN VIVO (VERCEL + RAILWAY)
+───────────────────────────────────────────────
+
+1. Pushea tu código a GitHub
+2. Ve a https://vercel.com → Importa repo (packages/frontend)
+3. Ve a https://railway.app → Importa repo (packages/backend)
+4. Añade tus 3 API keys en las variables de entorno
+5. Deploy automático
+6. ¡Tu web está en vivo!
+
+Costo: ~$7/mes (Railway backend $5 + APIs $2-3)
+
+
+PROBLEMAS COMUNES
+─────────────────
+
+❌ "Command not found: ffmpeg"
+✅ Instala: brew install ffmpeg (macOS) o apt-get install ffmpeg (Linux)
+
+❌ "Cannot connect to Docker daemon"
+✅ Abre Docker Desktop y reintentar
+
+❌ "Database connection refused"
+✅ Espera 10 segundos más (PostgreSQL tarda)
+
+❌ "API key invalid"
+✅ Verifica que sea la KEY completa (sin espacios)
+
+
+USAR LA APP
+──────────
+
+1. Ingresa un prompt:
+   Ejemplo: "Create a 30 second explainer video about machine learning"
+
+2. Selecciona tipo de video:
+   • Explainer (educativo)
+   • Promotional (marketing)
+   • Tutorial (pasos)
+
+3. Click en "Generate Video"
+
+4. Espera 2-3 minutos
+
+5. ¡Tu video estará listo para descargar!
+
+
+VERIFICAR QUE FUNCIONA
+──────────────────────
+
+Para saber si todo está bien:
+
+  1. Frontend carga en http://localhost:3000
+  2. Puedes escribir un prompt
+  3. Click en "Generate Video" no da error
+  4. Progreso se actualiza en real-time
+  5. Después de 2-3 min aparece botón de descarga
+
+
+MÁS INFORMACIÓN
+───────────────
+
+• README.md - Documentación completa
+• DEPLOY_NOW.md - Guía de despliegue
+• DEVELOPMENT.md - Para desarrollo
+• MVP_SUMMARY.md - Arquitectura del proyecto
+
+
+PRÓXIMOS PASOS DESPUÉS DE PROBAR
+─────────────────────────────────
+
+Una vez funcione, puedes:
+  ✓ Generar videos de tu negocio
+  ✓ Crear contenido para redes sociales
+  ✓ Hacer tutoriales automáticos
+  ✓ Editar y personalizar scripts (Fase 2)
+
+
+SOPORTE RÁPIDO
+──────────────
+
+Si algo no funciona:
+
+1. Mira los logs:
+   docker-compose logs -f postgres
+
+2. Verifica Docker:
+   docker-compose ps
+
+3. Reinicia todo:
+   docker-compose down
+   docker-compose up -d
+   pnpm dev
+
+
+═══════════════════════════════════════════════════════════════
+¡Listo! Sigue los pasos arriba y tendrás video AI funcionando
+en menos de 10 minutos.
+
+Preguntas? Lee DEPLOY_NOW.md
+═══════════════════════════════════════════════════════════════
